@@ -58,11 +58,15 @@ jobs:
       # One file per commit, named by its hash, so cspell reports the commit
       # directly. It runs from inside that directory because a glob outside
       # the working directory matches nothing, and --config points at the
-      # repo's settings because the files sit outside the repo.
+      # repo's settings because the files sit outside the repo. Dependabot's
+      # messages are skipped because they are generated from package names.
       - name: Spellcheck commit messages
         run: |
           mkdir "$RUNNER_TEMP/msgs"
           for c in $(git rev-list "$BASE_SHA..$HEAD_SHA"); do
+            if [ "$(git log -1 --format=%an "$c")" = "dependabot[bot]" ]; then
+              continue
+            fi
             git log -1 --format=%B "$c" > "$RUNNER_TEMP/msgs/$c.txt"
           done
           cd "$RUNNER_TEMP/msgs"
