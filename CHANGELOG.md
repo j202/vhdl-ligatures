@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.4 (2026-12-30)
+
+### Fix
+
+- **grammar**: bump tree-sitter-vhdl pin to v2.1.1
+
 ## v0.1.3 (2026-11-21)
 
 ### Fix
