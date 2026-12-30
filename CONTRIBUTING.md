@@ -57,5 +57,5 @@ The **Publish to Marketplace** workflow takes a release tag and publishes the `.
 ### Repository setup
 
 - The `release` environment holds `RELEASE_TOKEN`, a token that can push to `main` past branch protection and create releases.
-- The `marketplace` environment holds `VSCE_PAT`.
+- The Marketplace publisher has a Trusted Publishing policy naming this repository, `publish.yml` and the `marketplace` environment. Renaming any of them requires a matching policy change.
 - Required reviewers on an environment gate the job that uses it.
